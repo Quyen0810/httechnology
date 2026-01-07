@@ -1,0 +1,10 @@
+//Dự Án Mẫu//
+Đây là file mẫu để hướng dẫn cách sử dụng.
+
+Để thêm dự án mới:
+1. Đặt hình ảnh PNG vào folder "img" với tên 1.png, 2.png, 3.png...
+2. Tạo file TXT tương ứng trong folder "info" với tên 1.txt, 2.txt, 3.txt...
+3. Tiêu đề được đặt trong dấu //Tiêu đề//
+4. Phần còn lại là mô tả chi tiết
+
+Xóa file này và thay thế bằng nội dung thực của bạn.

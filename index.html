@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACC SOLUTION - Creative Digital Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="assets/logo.png" alt="ACC SOLUTION" class="loader-logo-img">
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress" id="loaderProgress"></div>
+            </div>
+            <p class="loader-text" data-lang-vi="Đang tải trải nghiệm..." data-lang-en="Loading experience...">Đang tải trải nghiệm...</p>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#home" class="logo" data-magnetic>
+                <img src="assets/logo.png" alt="ACC SOLUTION" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" data-magnetic data-lang-vi="Trang chủ" data-lang-en="Home">Trang chủ</a></li>
+                <li><a href="#projects" data-magnetic data-lang-vi="Dự án" data-lang-en="Projects">Dự án</a></li>
+                <li><a href="#about" data-magnetic data-lang-vi="Về chúng tôi" data-lang-en="About">Về chúng tôi</a></li>
+                <li><a href="#contact" data-magnetic data-lang-vi="Liên hệ" data-lang-en="Contact">Liên hệ</a></li>
+            </ul>
+            
+            <!-- Theme & Language Toggle -->
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" data-magnetic title="Chuyển đổi giao diện">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+                <button class="lang-toggle" id="langToggle" data-magnetic title="Switch Language">
+                    <span id="langText">EN</span>
+                </button>
+            </div>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu-links">
+            <li><a href="#home" data-lang-vi="Trang chủ" data-lang-en="Home">Trang chủ</a></li>
+            <li><a href="#projects" data-lang-vi="Dự án" data-lang-en="Projects">Dự án</a></li>
+            <li><a href="#about" data-lang-vi="Về chúng tôi" data-lang-en="About">Về chúng tôi</a></li>
+            <li><a href="#contact" data-lang-vi="Liên hệ" data-lang-en="Contact">Liên hệ</a></li>
+        </ul>
+        <div class="mobile-menu-controls">
+            <button class="theme-toggle mobile-theme" onclick="document.getElementById('themeToggle').click()">
+                <i class="fas fa-sun"></i>
+                <span data-lang-vi="Đổi giao diện" data-lang-en="Toggle Theme">Đổi giao diện</span>
+            </button>
+            <button class="lang-toggle mobile-lang" onclick="document.getElementById('langToggle').click()">
+                <i class="fas fa-globe"></i>
+                <span data-lang-vi="English" data-lang-en="Tiếng Việt">English</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Particle Canvas -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        
+        <!-- Floating Shapes -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge" data-animate="fade-down">
+                <span class="badge-dot"></span>
+                <span data-lang-vi="Chào mừng đến với ACC SOLUTION" data-lang-en="Welcome to ACC SOLUTION">Chào mừng đến với ACC SOLUTION</span>
+            </div>
+            
+            <h1 class="hero-title" data-animate="split-text">
+                <span class="title-line" data-lang-vi="Chúng Tôi Kiến Tạo" data-lang-en="We Create">Chúng Tôi Kiến Tạo</span>
+                <span class="title-line title-accent" data-lang-vi="Giải Pháp Sáng Tạo" data-lang-en="Creative Solutions">Giải Pháp Sáng Tạo</span>
+            </h1>
+            
+            <p class="hero-subtitle" data-animate="fade-up" data-lang-vi="Nơi công nghệ gặp gỡ nghệ thuật, tạo nên những trải nghiệm số đẳng cấp" data-lang-en="Where technology meets art, creating premium digital experiences">
+                Nơi công nghệ gặp gỡ nghệ thuật, tạo nên những trải nghiệm số đẳng cấp
+            </p>
+            
+            <div class="hero-cta" data-animate="fade-up">
+                <a href="#projects" class="btn-primary" data-magnetic>
+                    <span data-lang-vi="Khám Phá" data-lang-en="Explore">Khám Phá</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn-secondary" data-magnetic>
+                    <span data-lang-vi="Liên Hệ Ngay" data-lang-en="Contact Now">Liên Hệ Ngay</span>
+                </a>
+            </div>
+
+            <div class="hero-stats" data-animate="fade-up">
+                <div class="hero-stat">
+                    <span class="stat-num" data-count="150">0</span>
+                    <span class="stat-label" data-lang-vi="Dự án" data-lang-en="Projects">Dự án</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num" data-count="50">0</span>
+                    <span class="stat-label" data-lang-vi="Khách hàng" data-lang-en="Clients">Khách hàng</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num" data-count="5">0</span>
+                    <span class="stat-label" data-lang-vi="Năm kinh nghiệm" data-lang-en="Years Experience">Năm kinh nghiệm</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" data-animate="fade-up">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span data-lang-vi="Cuộn xuống" data-lang-en="Scroll down">Cuộn xuống</span>
+        </div>
+
+        <!-- Hero Decoration -->
+        <div class="hero-decoration">
+            <div class="deco-circle deco-1"></div>
+            <div class="deco-circle deco-2"></div>
+            <div class="deco-circle deco-3"></div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span data-lang-vi="Sáng Tạo" data-lang-en="Creative">Sáng Tạo</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Đổi Mới" data-lang-en="Innovation">Đổi Mới</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Chuyên Nghiệp" data-lang-en="Professional">Chuyên Nghiệp</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Tận Tâm" data-lang-en="Dedicated">Tận Tâm</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Sáng Tạo" data-lang-en="Creative">Sáng Tạo</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Đổi Mới" data-lang-en="Innovation">Đổi Mới</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Chuyên Nghiệp" data-lang-en="Professional">Chuyên Nghiệp</span>
+                <span class="marquee-star">✦</span>
+                <span data-lang-vi="Tận Tâm" data-lang-en="Dedicated">Tận Tâm</span>
+                <span class="marquee-star">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="section-header" data-animate="fade-up">
+            <span class="section-tag">
+                <span class="tag-line"></span>
+                Portfolio
+                <span class="tag-line"></span>
+            </span>
+            <h2 class="section-title" data-lang-vi="Dự Án <span class='text-accent'>Nổi Bật</span>" data-lang-en="Featured <span class='text-accent'>Projects</span>">Dự Án <span class="text-accent">Nổi Bật</span></h2>
+            <p class="section-desc" data-lang-vi="Những tác phẩm thể hiện đẳng cấp và sự sáng tạo của chúng tôi" data-lang-en="Works that showcase our excellence and creativity">Những tác phẩm thể hiện đẳng cấp và sự sáng tạo của chúng tôi</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" data-animate="fade-up">
+            <button class="filter-tab active" data-filter="all" data-lang-vi="Tất cả" data-lang-en="All">Tất cả</button>
+            <button class="filter-tab" data-filter="web" data-lang-vi="Website" data-lang-en="Website">Website</button>
+            <button class="filter-tab" data-filter="app" data-lang-vi="Ứng dụng" data-lang-en="Apps">Ứng dụng</button>
+            <button class="filter-tab" data-filter="design" data-lang-vi="Thiết kế" data-lang-en="Design">Thiết kế</button>
+        </div>
+        
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Projects will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="no-projects" id="noProjects" style="display: none;">
+            <div class="no-projects-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3 data-lang-vi="Chưa có dự án nào" data-lang-en="No projects yet">Chưa có dự án nào</h3>
+            <p data-lang-vi="Hãy thêm file PNG vào folder <strong>img</strong> và file TXT tương ứng vào folder <strong>info</strong>." data-lang-en="Add PNG files to <strong>img</strong> folder and corresponding TXT files to <strong>info</strong> folder.">Hãy thêm file PNG vào folder <strong>img</strong> và file TXT tương ứng vào folder <strong>info</strong>.</p>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-nav">
+                <button class="modal-nav-btn" id="modalPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="modal-nav-btn" id="modalNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img src="" alt="" id="modalImage" class="modal-image">
+                    <div class="modal-image-overlay"></div>
+                </div>
+                <div class="modal-info">
+                    <span class="modal-tag" data-lang-vi="Dự án" data-lang-en="Project">Dự án</span>
+                    <h3 id="modalTitle"></h3>
+                    <div class="modal-divider"></div>
+                    <div class="modal-description" id="modalDescription"></div>
+                    <div class="modal-actions">
+                        <button class="btn-icon" title="Chia sẻ" data-lang-title-vi="Chia sẻ" data-lang-title-en="Share">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="btn-icon" title="Yêu thích" data-lang-title-vi="Yêu thích" data-lang-title-en="Favorite">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="section-header" data-animate="fade-up">
+            <span class="section-tag">
+                <span class="tag-line"></span>
+                <span data-lang-vi="Dịch vụ" data-lang-en="Services">Dịch vụ</span>
+                <span class="tag-line"></span>
+            </span>
+            <h2 class="section-title" data-lang-vi="Chúng Tôi <span class='text-accent'>Cung Cấp</span>" data-lang-en="What We <span class='text-accent'>Offer</span>">Chúng Tôi <span class="text-accent">Cung Cấp</span></h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-animate="fade-up" data-delay="0">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 data-lang-vi="Phát Triển Web" data-lang-en="Web Development">Phát Triển Web</h3>
+                <p data-lang-vi="Website hiện đại, tối ưu SEO và trải nghiệm người dùng xuất sắc" data-lang-en="Modern websites, SEO optimized with excellent user experience">Website hiện đại, tối ưu SEO và trải nghiệm người dùng xuất sắc</p>
+                <div class="service-number">01</div>
+            </div>
+            
+            <div class="service-card" data-animate="fade-up" data-delay="100">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 data-lang-vi="Ứng Dụng Di Động" data-lang-en="Mobile Apps">Ứng Dụng Di Động</h3>
+                <p data-lang-vi="App iOS & Android với giao diện đẹp và hiệu năng cao" data-lang-en="iOS & Android apps with beautiful interface and high performance">App iOS & Android với giao diện đẹp và hiệu năng cao</p>
+                <div class="service-number">02</div>
+            </div>
+            
+            <div class="service-card" data-animate="fade-up" data-delay="200">
+                <div class="service-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 data-lang-vi="Thiết Kế UI/UX" data-lang-en="UI/UX Design">Thiết Kế UI/UX</h3>
+                <p data-lang-vi="Giao diện trực quan, thẩm mỹ cao và dễ sử dụng" data-lang-en="Intuitive interface, high aesthetics and easy to use">Giao diện trực quan, thẩm mỹ cao và dễ sử dụng</p>
+                <div class="service-number">03</div>
+            </div>
+            
+            <div class="service-card" data-animate="fade-up" data-delay="300">
+                <div class="service-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3 data-lang-vi="Digital Marketing" data-lang-en="Digital Marketing">Digital Marketing</h3>
+                <p data-lang-vi="Chiến lược marketing số hiệu quả, tăng trưởng bền vững" data-lang-en="Effective digital marketing strategy, sustainable growth">Chiến lược marketing số hiệu quả, tăng trưởng bền vững</p>
+                <div class="service-number">04</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-bg-text">ACC</div>
+        
+        <div class="about-container">
+            <div class="about-image" data-animate="fade-right">
+                <div class="about-image-wrapper">
+                    <div class="about-img-placeholder">
+                        <img src="assets/logo.png" alt="ACC SOLUTION" class="about-logo-img">
+                    </div>
+                    <div class="about-image-frame"></div>
+                </div>
+                <div class="about-experience">
+                    <span class="exp-number">5+</span>
+                    <span class="exp-text" data-lang-vi="Năm<br>Kinh nghiệm" data-lang-en="Years<br>Experience">Năm<br>Kinh nghiệm</span>
+                </div>
+            </div>
+
+            <div class="about-content" data-animate="fade-left">
+                <span class="section-tag">
+                    <span class="tag-line"></span>
+                    <span data-lang-vi="Về Chúng Tôi" data-lang-en="About Us">Về Chúng Tôi</span>
+                    <span class="tag-line"></span>
+                </span>
+                <h2 class="section-title" data-lang-vi="Đam Mê & <span class='text-accent'>Sáng Tạo</span>" data-lang-en="Passion & <span class='text-accent'>Creativity</span>">Đam Mê & <span class="text-accent">Sáng Tạo</span></h2>
+                
+                <p class="about-text" data-lang-vi="<strong>ACC SOLUTION</strong> là đội ngũ chuyên nghiệp với niềm đam mê kiến tạo những sản phẩm xuất sắc. Chúng tôi tin rằng mỗi dự án là một câu chuyện, mỗi thiết kế là một tác phẩm nghệ thuật." data-lang-en="<strong>ACC SOLUTION</strong> is a professional team with a passion for creating excellent products. We believe that every project is a story, every design is a work of art.">
+                    <strong>ACC SOLUTION</strong> là đội ngũ chuyên nghiệp với niềm đam mê kiến tạo những sản phẩm 
+                    xuất sắc. Chúng tôi tin rằng mỗi dự án là một câu chuyện, mỗi thiết kế là một tác phẩm nghệ thuật.
+                </p>
+                
+                <p class="about-text" data-lang-vi="Với phương châm 'Sáng tạo không giới hạn', chúng tôi cam kết mang đến những giải pháp công nghệ tiên tiến, đáp ứng mọi nhu cầu của khách hàng." data-lang-en="With the motto 'Unlimited creativity', we are committed to providing advanced technology solutions to meet all customer needs.">
+                    Với phương châm "Sáng tạo không giới hạn", chúng tôi cam kết mang đến những giải pháp 
+                    công nghệ tiên tiến, đáp ứng mọi nhu cầu của khách hàng.
+                </p>
+
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-lang-vi="Đội ngũ chuyên nghiệp" data-lang-en="Professional team">Đội ngũ chuyên nghiệp</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-lang-vi="Công nghệ tiên tiến" data-lang-en="Advanced technology">Công nghệ tiên tiến</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-lang-vi="Hỗ trợ 24/7" data-lang-en="24/7 Support">Hỗ trợ 24/7</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-lang-vi="Cam kết chất lượng" data-lang-en="Quality commitment">Cam kết chất lượng</span>
+                    </div>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="150">0</span>
+                        <span class="stat-label" data-lang-vi="Dự Án" data-lang-en="Projects">Dự Án</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="50">0</span>
+                        <span class="stat-label" data-lang-vi="Khách Hàng" data-lang-en="Clients">Khách Hàng</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="99">0</span>
+                        <span class="stat-label" data-lang-vi="% Hài Lòng" data-lang-en="% Satisfaction">% Hài Lòng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header" data-animate="fade-up">
+            <span class="section-tag">
+                <span class="tag-line"></span>
+                <span data-lang-vi="Đánh giá" data-lang-en="Testimonials">Đánh giá</span>
+                <span class="tag-line"></span>
+            </span>
+            <h2 class="section-title" data-lang-vi="Khách Hàng <span class='text-accent'>Nói Gì</span>" data-lang-en="What Clients <span class='text-accent'>Say</span>">Khách Hàng <span class="text-accent">Nói Gì</span></h2>
+        </div>
+
+        <div class="testimonials-slider" id="testimonialsSlider">
+            <div class="testimonial-card active">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text" data-lang-vi="'ACC SOLUTION đã giúp chúng tôi xây dựng một website tuyệt vời. Đội ngũ chuyên nghiệp, sáng tạo và luôn lắng nghe khách hàng.'" data-lang-en="'ACC SOLUTION helped us build a wonderful website. Professional, creative team that always listens to customers.'">
+                    "ACC SOLUTION đã giúp chúng tôi xây dựng một website tuyệt vời. 
+                    Đội ngũ chuyên nghiệp, sáng tạo và luôn lắng nghe khách hàng."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">NT</div>
+                    <div class="author-info">
+                        <h4>Nguyễn Văn A</h4>
+                        <span>CEO, Công ty ABC</span>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text" data-lang-vi="'Sản phẩm vượt xa mong đợi! Thiết kế đẹp, tính năng đầy đủ và hỗ trợ sau bán hàng rất tốt. Rất recommend!'" data-lang-en="'Product exceeded expectations! Beautiful design, full features and excellent after-sales support. Highly recommended!'">
+                    "Sản phẩm vượt xa mong đợi! Thiết kế đẹp, tính năng đầy đủ 
+                    và hỗ trợ sau bán hàng rất tốt. Rất recommend!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">LH</div>
+                    <div class="author-info">
+                        <h4>Lê Thị B</h4>
+                        <span>Founder, Startup XYZ</span>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <p class="testimonial-text" data-lang-vi="'Hợp tác với ACC SOLUTION là quyết định đúng đắn nhất. Chất lượng tuyệt vời, đúng deadline và giá cả hợp lý.'" data-lang-en="'Working with ACC SOLUTION was the best decision. Excellent quality, on-time delivery and reasonable prices.'">
+                    "Hợp tác với ACC SOLUTION là quyết định đúng đắn nhất. 
+                    Chất lượng tuyệt vời, đúng deadline và giá cả hợp lý."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">PT</div>
+                    <div class="author-info">
+                        <h4>Phạm Văn C</h4>
+                        <span>Director, Company DEF</span>
+                    </div>
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-dots" id="testimonialDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-bg-shapes">
+            <div class="contact-shape shape-1"></div>
+            <div class="contact-shape shape-2"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info" data-animate="fade-right">
+                <span class="section-tag">
+                    <span class="tag-line"></span>
+                    <span data-lang-vi="Liên Hệ" data-lang-en="Contact">Liên Hệ</span>
+                    <span class="tag-line"></span>
+                </span>
+                <h2 class="section-title" data-lang-vi="Hãy <span class='text-accent'>Kết Nối</span>" data-lang-en="Let's <span class='text-accent'>Connect</span>">Hãy <span class="text-accent">Kết Nối</span></h2>
+                <p class="contact-text" data-lang-vi="Bạn có dự án cần thực hiện? Hãy liên hệ với chúng tôi để được tư vấn miễn phí." data-lang-en="Have a project in mind? Contact us for free consultation.">
+                    Bạn có dự án cần thực hiện? Hãy liên hệ với chúng tôi để được tư vấn miễn phí.
+                </p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-item-info">
+                            <h4 data-lang-vi="Địa chỉ" data-lang-en="Address">Địa chỉ</h4>
+                            <p>123 Đường ABC, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-item-info">
+                            <h4>Email</h4>
+                            <p>contact@accsolution.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-item-info">
+                            <h4 data-lang-vi="Điện thoại" data-lang-en="Phone">Điện thoại</h4>
+                            <p>+84 123 456 789</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" data-magnetic title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" data-magnetic title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" data-magnetic title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link" data-magnetic title="Behance">
+                        <i class="fab fa-behance"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper" data-animate="fade-left">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" required>
+                        <label for="name" data-lang-vi="Họ và tên" data-lang-en="Full name">Họ và tên</label>
+                        <span class="form-line"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Email</label>
+                        <span class="form-line"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="subject" required>
+                        <label for="subject" data-lang-vi="Chủ đề" data-lang-en="Subject">Chủ đề</label>
+                        <span class="form-line"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" rows="4" required></textarea>
+                        <label for="message" data-lang-vi="Tin nhắn" data-lang-en="Message">Tin nhắn</label>
+                        <span class="form-line"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" data-magnetic>
+                        <span data-lang-vi="Gửi Tin Nhắn" data-lang-en="Send Message">Gửi Tin Nhắn</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"></path>
+            </svg>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="ACC SOLUTION" class="footer-logo-img">
+                    </div>
+                    <p data-lang-vi="Kiến tạo giải pháp số sáng tạo cho doanh nghiệp của bạn." data-lang-en="Creating creative digital solutions for your business.">Kiến tạo giải pháp số sáng tạo cho doanh nghiệp của bạn.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-lang-vi="Liên kết" data-lang-en="Links">Liên kết</h4>
+                    <ul>
+                        <li><a href="#home" data-lang-vi="Trang chủ" data-lang-en="Home">Trang chủ</a></li>
+                        <li><a href="#projects" data-lang-vi="Dự án" data-lang-en="Projects">Dự án</a></li>
+                        <li><a href="#about" data-lang-vi="Về chúng tôi" data-lang-en="About Us">Về chúng tôi</a></li>
+                        <li><a href="#contact" data-lang-vi="Liên hệ" data-lang-en="Contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-lang-vi="Dịch vụ" data-lang-en="Services">Dịch vụ</h4>
+                    <ul>
+                        <li><a href="#" data-lang-vi="Phát triển Web" data-lang-en="Web Development">Web Development</a></li>
+                        <li><a href="#" data-lang-vi="Ứng dụng Mobile" data-lang-en="Mobile Apps">Mobile Apps</a></li>
+                        <li><a href="#" data-lang-vi="Thiết kế UI/UX" data-lang-en="UI/UX Design">UI/UX Design</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h4 data-lang-vi="Đăng ký nhận tin" data-lang-en="Newsletter">Đăng ký nhận tin</h4>
+                    <p data-lang-vi="Nhận thông tin mới nhất từ chúng tôi" data-lang-en="Get the latest updates from us">Nhận thông tin mới nhất từ chúng tôi</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email của bạn" data-lang-placeholder-vi="Email của bạn" data-lang-placeholder-en="Your email">
+                        <button type="submit">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ACC SOLUTION. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart"></i> in Vietnam</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
