@@ -1,5 +1,5 @@
 /**
- * ACC SOLUTION - Ultimate Portfolio
+ * HT TECHNOLOGY - Ultimate Portfolio
  * Premium JavaScript with all effects
  */
 
@@ -108,8 +108,8 @@ class LanguageManager {
 
         // Update page title
         document.title = lang === 'vi' 
-            ? 'ACC SOLUTION - Đối Tác Công Nghệ Số Sáng Tạo' 
-            : 'ACC SOLUTION - Creative Digital Agency';
+            ? 'HT TECHNOLOGY - Đối Tác Công Nghệ Tin Cậy Của Bạn' 
+            : 'HT TECHNOLOGY - Your Trusted Technology Partner';
 
         // Store current language for reference
         document.documentElement.lang = lang;
@@ -896,5 +896,5 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== Preload Critical Assets =====
 window.addEventListener('load', () => {
     // All assets loaded
-    console.log('ACC SOLUTION Portfolio loaded successfully!');
+    console.log('HT TECHNOLOGY portfolio loaded successfully!');
 });
