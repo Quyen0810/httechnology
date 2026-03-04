@@ -292,7 +292,7 @@ class ParticleSystem {
             // Draw particle
             this.ctx.beginPath();
             this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-            this.ctx.fillStyle = `rgba(230, 57, 70, ${particle.opacity})`;
+            this.ctx.fillStyle = `rgba(21, 90, 157, ${particle.opacity})`;
             this.ctx.fill();
 
             // Draw connections
@@ -305,7 +305,7 @@ class ParticleSystem {
                     this.ctx.beginPath();
                     this.ctx.moveTo(particle.x, particle.y);
                     this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
-                    this.ctx.strokeStyle = `rgba(230, 57, 70, ${0.1 * (1 - distance / 120)})`;
+                    this.ctx.strokeStyle = `rgba(21, 90, 157, ${0.1 * (1 - distance / 120)})`;
                     this.ctx.lineWidth = 0.5;
                     this.ctx.stroke();
                 }
